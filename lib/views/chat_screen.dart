@@ -9,6 +9,7 @@ import '../services/auth_service.dart';
 import '../models/chat_message.dart';
 import 'events_screen.dart';
 import 'auth_screen.dart';
+import 'voice_screen.dart';
 
 class ChatScreen extends StatefulWidget {
   const ChatScreen({super.key});
@@ -176,6 +177,15 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
       centerTitle: false,
       actions: [
+        if (_userData?['is_staff'] == true) // voice assistant is for staff / admin accounts only
+        IconButton(
+          tooltip: 'Voice assistant',
+          icon: const Icon(Icons.graphic_eq_rounded, color: Colors.white),
+          onPressed: () {
+            HapticFeedback.lightImpact();
+            Navigator.of(context).push(MaterialPageRoute(fullscreenDialog: true, builder: (_) => const VoiceScreen()));
+          },
+        ),
         Padding(
           padding: const EdgeInsets.only(right: 8),
           child: IconButton(
