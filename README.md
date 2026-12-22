@@ -1,6 +1,6 @@
-# student_mobile
+# CiteCampus Student App
 
-A new Flutter project.
+Flutter student client for CiteCampus, a self-correcting hybrid RAG assistant that answers campus questions with cited sources.
 
 ## Getting Started
 
