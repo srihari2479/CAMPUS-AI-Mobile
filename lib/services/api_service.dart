@@ -96,7 +96,7 @@ class ApiService {
     if (thanksPat.hasMatch(stripped) || {'tq', 'ty', 'thanks', 'thank you', 'okay tq', 'ok tq', 'thx', 'tysm'}.contains(stripped)) {
       return {
         'answer': "You're very welcome! 😊 Glad I could help. Let me know if you need any assistance with your courses, notes, syllabus, or campus events!",
-        'relevant_sources': ['DIET AI Assistant'],
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
@@ -105,7 +105,7 @@ class ApiService {
     if (greetings.contains(stripped) || stripped.startsWith('hi ') || stripped.startsWith('hello ') || stripped.startsWith('hey ')) {
       return {
         'answer': "Hello! 👋 How can I help you today? You can ask me about your course syllabus, lecture notes, campus events, or exam preparation!",
-        'relevant_sources': ['DIET AI Assistant'],
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
@@ -114,7 +114,7 @@ class ApiService {
     if (acks.contains(stripped) || stripped.startsWith('ok got it') || stripped.startsWith('okay got it')) {
       return {
         'answer': "Awesome! 👍 Feel free to ask anytime if you want to explore any subject topics, lecture notes, or upcoming campus events.",
-        'relevant_sources': ['DIET AI Assistant'],
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
@@ -123,15 +123,15 @@ class ApiService {
     if (byes.contains(stripped)) {
       return {
         'answer': "Goodbye! 👋 Have a wonderful day and all the best with your studies! Feel free to reach out whenever you need help.",
-        'relevant_sources': ['DIET AI Assistant'],
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
     // 5. Bot Identity
     if (RegExp(r'^(?:who|what)\s+(?:are\s+you|is\s+your\s+name|can\s+you\s+do)|how\s+can\s+you\s+help|help\s*me|help$').hasMatch(stripped)) {
       return {
-        'answer': "I am the **DIET Campus AI Assistant** 🎓!\n\nI can help you with:\n• **Course Notes & Study Materials**: Lecture notes and concept reviews.\n• **Syllabus Inquiries**: Search topics, units, and subject outlines.\n• **Campus Events**: Stay updated with upcoming fests, workshops, and schedules.\n\nHow can I help you today?",
-        'relevant_sources': ['DIET AI Assistant'],
+        'answer': "I am **CiteCampus**, the DIET campus assistant 🎓!\n\nI can help you with:\n• **Course Notes & Study Materials**: Lecture notes and concept reviews.\n• **Syllabus Inquiries**: Search topics, units, and subject outlines.\n• **Campus Events**: Stay updated with upcoming fests, workshops, and schedules.\n\nHow can I help you today?",
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
@@ -139,7 +139,7 @@ class ApiService {
     if ({'how are you', 'how are u', 'how r u', 'how do you do', 'hows it going', 'how is it going'}.contains(stripped)) {
       return {
         'answer': "I'm doing great, thank you for asking! 😊 Ready to help you with your subjects, syllabus, notes, or upcoming campus events. What would you like to explore today?",
-        'relevant_sources': ['DIET AI Assistant'],
+        'relevant_sources': ['CiteCampus'],
       };
     }
 
@@ -184,7 +184,7 @@ class ApiService {
 
     // Default friendly response when offline
     return {
-      'answer': 'I am DIET Assistant. I can help answer questions about your syllabus, lecture notes, campus events, and academic notices.',
+      'answer': 'I am CiteCampus. I can help answer questions about your syllabus, lecture notes, campus events, and academic notices.',
       'relevant_sources': ['DIET Knowledge Portal'],
     };
   }

@@ -77,7 +77,7 @@ class ChatProvider extends ChangeNotifier {
       // Handle connection or API errors gracefully without resetting session
       debugPrint('ChatProvider query error: $e');
       final errorMessage = ChatMessage(
-        content: 'Unable to connect to campus AI server. Please check network connection and try again.',
+        content: 'Unable to connect to CiteCampus server. Please check network connection and try again.',
         isUser: false,
       );
       _messages.add(errorMessage);

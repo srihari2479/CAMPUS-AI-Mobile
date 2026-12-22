@@ -161,7 +161,7 @@ class _ChatScreenState extends State<ChatScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'DIET AI Assistant',
+                'CiteCampus',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   fontSize: 14.5,
@@ -225,7 +225,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   ),
                   const SizedBox(width: 12),
                   const Text(
-                    'DIET AI Assistant',
+                    'CiteCampus',
                     style: TextStyle(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w800,
@@ -810,7 +810,7 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
                 SizedBox(width: 10),
                 Text(
-                  'DIET AI is thinking…',
+                  'CiteCampus is thinking…',
                   style: TextStyle(
                     fontSize: 12,
                     color: Color(0xFF10B981),
@@ -825,7 +825,7 @@ class _ChatScreenState extends State<ChatScreen> {
     );
   }
 
-  /* ── 6. ChatGPT Style Floating Input Bar ("Ask DIET AI...") ── */
+  /* ── 6. ChatGPT Style Floating Input Bar ("Ask CiteCampus...") ── */
   Widget _buildChatGPTInputBar(ChatProvider provider) {
     return SafeArea(
       child: Padding(
@@ -851,13 +851,13 @@ class _ChatScreenState extends State<ChatScreen> {
                       },
                     ),
 
-                    // Text Field with "Ask DIET AI..."
+                    // Text Field with "Ask CiteCampus..."
                     Expanded(
                       child: TextField(
                         controller: _controller,
                         style: const TextStyle(fontSize: 15, color: Colors.white),
                         decoration: const InputDecoration(
-                          hintText: 'Ask DIET AI...',
+                          hintText: 'Ask CiteCampus...',
                           hintStyle: TextStyle(fontSize: 15, color: Color(0xFF8E8E93)),
                           border: InputBorder.none,
                           isDense: true,
@@ -950,7 +950,7 @@ class _ChatScreenState extends State<ChatScreen> {
                     ),
                     child: const Icon(Icons.auto_awesome, color: Color(0xFF10B981), size: 20),
                   ),
-                  title: const Text('DIET AI 4.0 Pro', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
+                  title: const Text('CiteCampus Pro', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),
                   subtitle: const Text('CRAG Engine + Gemini 3.6 Multimodal', style: TextStyle(color: Color(0xFF94A3B8), fontSize: 12)),
                   trailing: const Icon(Icons.check_circle_rounded, color: Color(0xFF10B981), size: 22),
                   onTap: () => Navigator.pop(ctx),

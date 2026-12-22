@@ -435,7 +435,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'DIET AI Assistant',
+                  'CiteCampus',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 24,
