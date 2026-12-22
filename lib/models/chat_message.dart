@@ -6,6 +6,8 @@ class ChatMessage {
   final String? imageUrl;
   final bool isRewritten;
   final String? rewrittenQuery;
+  final String? speech;
+  final Map<String, dynamic>? data;
   final DateTime timestamp;
 
   ChatMessage({
@@ -16,6 +18,8 @@ class ChatMessage {
     this.imageUrl,
     this.isRewritten = false,
     this.rewrittenQuery,
+    this.speech,
+    this.data,
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
 
@@ -31,6 +35,8 @@ class ChatMessage {
       imageUrl: map['image_url'],
       isRewritten: map['rewritten'] ?? false,
       rewrittenQuery: map['rewritten_query'],
+      speech: map['speech'],
+      data: (map['data'] as Map?)?.cast<String, dynamic>(),
     );
   }
 }

@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'auth_service.dart';
 
 class ApiService {
   // Candidate backend API URLs in optimal priority order:
@@ -16,6 +18,49 @@ class ApiService {
   ];
 
   static String? _cachedWorkingUrl;
+
+  /// Probe every backend at once and remember the fastest one, so the first question never
+  /// waits on unreachable addresses one after another.
+  static Future<void> warmUp() async {
+    if (_cachedWorkingUrl != null) return;
+    final done = Completer<String?>();
+    var pending = _backendUrls.length;
+    for (final url in _backendUrls) {
+      http.get(Uri.parse('$url/health')).timeout(const Duration(milliseconds: 1500)).then((r) {
+        if (r.statusCode == 200 && !done.isCompleted) done.complete(url);
+      }).catchError((_) {}).whenComplete(() {
+        if (--pending == 0 && !done.isCompleted) done.complete(null);
+      });
+    }
+    _cachedWorkingUrl = await done.future;
+  }
+
+  /// Staff-only assistant (reports, lists, events). The server rejects anything but a signed staff token.
+  static Future<Map<String, dynamic>> adminAssistant(String query) async {
+    await warmUp();
+    final session = await AuthService.getUserSession();
+    final token = session?['token'] as String? ?? '';
+    final urls = [if (_cachedWorkingUrl != null) _cachedWorkingUrl!, ..._backendUrls.where((u) => u != _cachedWorkingUrl)];
+    Object? lastError;
+    for (final base in urls) {
+      try {
+        final r = await http
+            .post(Uri.parse('$base/api/admin/assistant'), headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer $token'}, body: jsonEncode({'query': query}))
+            .timeout(const Duration(seconds: 15));
+        final body = jsonDecode(r.body) as Map<String, dynamic>;
+        if (r.statusCode == 200) {
+          _cachedWorkingUrl = base;
+          return body;
+        }
+        throw Exception(body['detail']?.toString() ?? 'Request failed (${r.statusCode})');
+      } on TimeoutException catch (e) {
+        lastError = e;
+      } on http.ClientException catch (e) {
+        lastError = e;
+      }
+    }
+    throw Exception('Could not reach the server: $lastError');
+  }
 
   static const String _supabaseUrl = 'https://eickqdvfzwjthuazdvnu.supabase.co';
   static const String _supabaseAnonKey = 'sb_publishable_hB9k_qM0C79H3VVHJALg4g_SQwSEZxa';
@@ -35,12 +80,20 @@ class ApiService {
       'limit': 4,
     };
 
+    // The signed login token lets the server answer the student's own attendance/marks/fees instantly.
+    final session = await AuthService.getUserSession();
+    final token = session?['token'] as String?;
+    final headers = {
+      'Content-Type': 'application/json',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+
     // 1. If we already know the working backend URL, try it directly
     if (_cachedWorkingUrl != null) {
       try {
         final response = await http.post(
           Uri.parse('$_cachedWorkingUrl/api/rag/query'),
-          headers: {'Content-Type': 'application/json'},
+          headers: headers,
           body: jsonEncode(payload),
         ).timeout(const Duration(seconds: 8));
 
@@ -62,7 +115,7 @@ class ApiService {
 
         final response = await http.post(
           Uri.parse('$baseUrl/api/rag/query'),
-          headers: {'Content-Type': 'application/json'},
+          headers: headers,
           body: jsonEncode(payload),
         ).timeout(timeoutDuration);
 

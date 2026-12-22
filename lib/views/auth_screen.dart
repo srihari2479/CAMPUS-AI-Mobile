@@ -51,11 +51,13 @@ class _AuthScreenState extends State<AuthScreen> {
 
     // Validations
     if (email.isEmpty) {
-      setState(() => _errorMessage = 'Please enter your student email address.');
+      setState(() => _errorMessage = 'Please enter your roll number or student email.');
       return;
     }
 
-    if (!email.endsWith('@diet.edu.in')) {
+    // Sign in accepts a roll number (23U41A0501) or the @diet.edu.in email; sign up still needs the email.
+    final isRoll = RegExp(r'^\d{2}u\d{2}[a-z0-9]{5,6}$').hasMatch(email);
+    if (!email.endsWith('@diet.edu.in') && !(isRoll && !_isSignUp)) {
       setState(() => _errorMessage = 'Access restricted! Email must end with @diet.edu.in (e.g. yourrollnumber@diet.edu.in)');
       return;
     }
@@ -566,11 +568,11 @@ class _AuthScreenState extends State<AuthScreen> {
                       ],
 
                       // Email Field
-                      _buildLabel('Student Email (@diet.edu.in)'),
+                      _buildLabel(_isSignUp ? 'Student Email (@diet.edu.in)' : 'Roll Number or Student Email'),
                       const SizedBox(height: 6),
                       _buildTextField(
                         controller: _emailController,
-                        hintText: 'yourrollnumber@diet.edu.in',
+                        hintText: _isSignUp ? 'yourrollnumber@diet.edu.in' : '23U41A0501',
                         prefixIcon: Icons.alternate_email_rounded,
                         keyboardType: TextInputType.emailAddress,
                       ),

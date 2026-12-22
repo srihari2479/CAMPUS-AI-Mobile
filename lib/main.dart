@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'services/chat_provider.dart';
 import 'services/auth_service.dart';
+import 'services/api_service.dart';
 import 'views/chat_screen.dart';
 import 'views/auth_screen.dart';
 
@@ -17,6 +18,7 @@ void main() async {
     ),
   );
 
+  ApiService.warmUp(); // find the fastest reachable backend in the background
   final userSession = await AuthService.getUserSession();
 
   runApp(
